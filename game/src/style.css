@@ -1,0 +1,220 @@
+/* Sunset Ridge Grand Prix — interface.
+   Warm dusk colours over the green: amber for speed, white for the numbers,
+   and panels that stay off the road. */
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #10140f;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f2f0e8;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+
+.hud-top-left {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.hud-top-right {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.hud-chip {
+  background: rgba(10, 14, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+#hud-pos { color: #f0a832; }
+
+.hud-msg {
+  position: absolute;
+  top: 22%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #f0a832;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+}
+
+.hud-bottom-left {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: grid;
+  gap: 8px;
+}
+
+#minimap {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  background: rgba(10, 14, 20, 0.72);
+}
+
+.hud-hint {
+  font-size: 12px;
+  color: rgba(242, 240, 232, 0.75);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+}
+
+.hud-bottom-right {
+  position: absolute;
+  right: 20px;
+  bottom: 16px;
+  text-align: right;
+}
+
+.speed-wrap { display: grid; gap: 6px; justify-items: end; }
+
+.speed-num {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+}
+
+.speed-unit {
+  font-size: 16px;
+  font-weight: 600;
+  color: #f0a832;
+  margin-left: 6px;
+}
+
+.speed-track {
+  width: 200px;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+
+#speed-bar {
+  height: 100%;
+  width: 0%;
+  background: #f0a832;
+  border-radius: 4px;
+}
+
+.panel {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: min(480px, 92vw);
+  background: rgba(12, 16, 24, 0.92);
+  border: 1px solid rgba(240, 168, 50, 0.45);
+  border-radius: 16px;
+  padding: 28px 30px;
+  text-align: center;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+}
+
+.panel h1 {
+  margin: 0 0 12px;
+  font-size: 40px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #f0a832;
+}
+
+.panel h2 { margin: 0 0 14px; font-size: 28px; color: #f0a832; }
+
+.panel p { margin: 0 0 14px; font-size: 15px; line-height: 1.55; color: #e8e6da; }
+
+.panel .controls { color: rgba(232, 230, 218, 0.75); font-size: 14px; }
+
+.panel .press { color: rgba(232, 230, 218, 0.6); font-size: 13px; margin: 10px 0 0; }
+
+.panel button {
+  pointer-events: auto;
+  cursor: pointer;
+  border: 0;
+  border-radius: 10px;
+  background: #f0a832;
+  color: #1a1206;
+  font: inherit;
+  font-weight: 700;
+  font-size: 17px;
+  padding: 12px 26px;
+}
+
+.panel button:hover { background: #f7bc55; }
+
+.hidden { display: none; }
+
+.result-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 15px;
+  text-align: left;
+}
+
+.result-row.me { background: rgba(240, 168, 50, 0.14); border-radius: 8px; }
+
+.result-pos {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-weight: 700;
+  width: 22px;
+  color: #f0a832;
+}
+
+.result-name { font-weight: 600; }
+
+.result-name::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c, #888);
+  margin-right: 8px;
+}
+
+.result-time {
+  margin-left: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  color: rgba(232, 230, 218, 0.85);
+}
+
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
